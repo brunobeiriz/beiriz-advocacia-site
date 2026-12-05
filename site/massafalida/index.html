@@ -1,0 +1,102 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b1020"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Painel"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Acesso restrito</title><style>
+:root{font-family:Inter,system-ui,-apple-system,Arial,sans-serif;color:#e9eef9;background:#0b1020}*{box-sizing:border-box}body{margin:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}header{padding:30px 5%;background:linear-gradient(125deg,#172348,#111729);border-bottom:1px solid #2b3853}h1{margin:0;font-size:30px}p{color:#a9b6ce}main{padding:25px 5%;max-width:1500px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.badge{background:#173b34;color:#79e7bf;border:1px solid #327b65;border-radius:20px;padding:8px 13px;font-size:12px}.grid{display:grid;grid-template-columns:repeat(4,minmax(190px,1fr));gap:16px;margin:24px 0}.card,.panel{background:#151d32;border:1px solid #2a3651;border-radius:17px;padding:21px;box-shadow:0 8px 30px #0002}.card small{color:#9babc8}.number{font-size:27px;font-weight:750;margin:10px 0 0}.accent{color:#77e5bf}.panel{margin-bottom:18px}.panel h2{margin:0 0 17px;font-size:18px}.controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}input,select,button{background:#10182a;color:#eef4ff;border:1px solid #344362;border-radius:9px;padding:11px;font:inherit}input{min-width:230px}button{cursor:pointer;background:#273b66}button:hover{background:#38528a}button.primary{background:#247b65;border-color:#247b65}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:900px}th{text-align:left;color:#93a5c7;font-size:12px;text-transform:uppercase;letter-spacing:.6px;padding:13px;border-bottom:1px solid #34405a}td{padding:14px 13px;border-bottom:1px solid #28344e}tr:hover td{background:#1b2843}td.money{font-variant-numeric:tabular-nums;white-space:nowrap}td input{min-width:0;width:130px;padding:7px}.pill{display:inline-block;padding:5px 9px;border-radius:9px;font-size:12px;background:#273c61;color:#bcd2ff}.pending{background:#4b3925;color:#ffce7a}.bars{display:flex;flex-direction:column;gap:13px}.barline{display:grid;grid-template-columns:190px 1fr 115px;gap:12px;align-items:center;font-size:13px}.track{height:14px;background:#263451;border-radius:20px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#2da88b,#86e7bd);border-radius:20px}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.note{font-size:13px;line-height:1.6;color:#a9b6ce}footer{padding:25px 5%;color:#8293b3;font-size:12px}
+.proj{border-color:#7a5b27}.proj .aviso{background:#3a2d17;color:#ffd58a;border:1px solid #7a5b27;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.5;margin:0 0 16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}.grid3 .card{background:#1b2236}tfoot td{font-weight:700;border-top:2px solid #34405a}#projTabela{min-width:760px}@media(max-width:700px){.grid3{grid-template-columns:1fr}}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}#login form{background:#151d32;border:1px solid #2a3651;border-radius:17px;padding:28px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px}#login h1{font-size:22px}#login input{width:100%}#msg{min-height:20px;font-size:13px;color:#ffce7a;margin:0}[hidden]{display:none!important}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}@media(max-width:600px){.grid{grid-template-columns:1fr}.barline{grid-template-columns:110px 1fr 90px}h1{font-size:23px}}</style></head><body>
+<section id="login"><form id="loginForm"><h1>Acesso restrito</h1><input id="email" type="email" autocomplete="username" placeholder="E-mail" required><input id="senha" type="password" autocomplete="current-password" placeholder="Senha" required><button class="primary" id="entrar" type="submit">Entrar</button><p id="msg" role="status" aria-live="polite"></p></form></section>
+<div id="app" hidden>
+<header><div class="top"><div><h1 id="titulo"></h1><p id="subtitulo"></p></div><div><span class="badge" id="selo"></span> <button id="sair" type="button">Sair</button></div></div></header>
+<main><div class="grid"><div class="card"><small>Créditos dos clientes (40% corrigidos)</small><div class="number" id="principal">—</div></div><div class="card"><small id="rotHon">Seus honorários contratuais</small><div class="number accent" id="contratuais">—</div></div><div class="card"><small>Sucumbência própria (40% corrigidos)</small><div class="number" id="sucumbencia">—</div></div><div class="card"><small>Total estimado a receber</small><div class="number accent" id="total">—</div></div></div>
+<div class="panel"><div class="top"><h2>Créditos e credores</h2><div class="controls"><button id="restaurar" type="button">Restaurar valores</button><button class="primary" id="exportar" type="button">Exportar CSV</button></div></div><div class="controls"><input id="search" placeholder="Buscar credor ou categoria..."><select id="category"><option value="todos">Todos os registros</option><option value="cliente">Créditos de clientes</option><option value="sucumbencia">Sucumbência</option><option value="pendente">Pendentes de confirmação</option></select></div><div class="scroll"><table><thead><tr><th>Credor / identificação</th><th>Natureza</th><th>1º rateio (60%)</th><th>2º rateio corrigido</th><th>Percentual</th><th>Seu crédito</th><th>Fonte / situação</th></tr></thead><tbody id="rows"></tbody></table></div><p class="note" id="notaTabela"></p></div>
+<div class="panel proj" id="projPanel" hidden><h2>Previsão de recebimentos · Marcos e Davison</h2><p class="aviso"><strong>Projeção nominal.</strong> Calculada só sobre os créditos principais reconhecidos nas respectivas sentenças/certidões, sem correção monetária e sem confirmação de inclusão nas listas de pagamento nem de pagamento efetivo. Fica separada dos créditos efetivamente relacionados e <u>não entra nos totais acima</u>. Não inclui honorários sucumbenciais, que não foram reconhecidos judicialmente.</p>
+<div class="scroll"><table id="projTabela"><thead><tr><th>Credor</th><th>Crédito principal</th><th>1º rateio (60%)</th><th>2º rateio (40%)</th><th>Honorários totais (25%)</th><th>Saldo líquido do cliente</th></tr></thead><tbody id="projRows"></tbody><tfoot id="projTotal"></tfoot></table></div>
+<h2 style="margin-top:22px">Expectativa de honorários do escritório, por rateio</h2>
+<div class="grid3"><div class="card"><small>1º rateio (25% dos 60%)</small><div class="number accent" id="honR1">—</div></div><div class="card"><small>2º rateio (25% dos 40%)</small><div class="number accent" id="honR2">—</div></div><div class="card"><small>Total projetado</small><div class="number accent" id="honTot">—</div></div></div>
+<div class="scroll"><table id="projRateios"><thead><tr><th>Credor</th><th>Honorários 1º rateio</th><th>Honorários 2º rateio</th><th>Saldo líquido 1º rateio</th><th>Saldo líquido 2º rateio</th></tr></thead><tbody id="projRateiosRows"></tbody></table></div></div>
+<div class="two"><div class="panel"><h2>Composição dos seus recebíveis</h2><div id="bars" class="bars"></div></div><div class="panel"><h2>Pendências e premissas</h2><div class="note" id="pendencias"></div></div></div></main><footer id="rodape"></footer></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* Painel restrito: nenhum dado fica neste arquivo. Login pelo Supabase; os dados só chegam a quem está na lista de acesso (RLS). */
+(()=>{'use strict';
+const sb=supabase.createClient('https://umyynipwixjulrgqbfvm.supabase.co','sb_publishable_jSz4RznIV5AxXjCAFtyxkg_-ARiK3B3',{auth:{persistSession:true,autoRefreshToken:true,storageKey:'massafalida-auth'}});
+const $=id=>document.getElementById(id);let data=[],painel={},prev=[];
+const brl=x=>x==null?'—':new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(x);
+const round=x=>Math.round((x+Number.EPSILON)*100)/100;
+const pctDe=r=>r.tipo==='cliente'?(r.pct==null?25:r.pct):null;
+const receivable=r=>r.tipo==='cliente'?round(r.segundo*pctDe(r)/100):r.tipo==='sucumbencia'?r.segundo:0;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function mostrar(logado,msg){ $('login').hidden=logado;$('app').hidden=!logado;document.title=logado?(painel.cabecalho?.titulo||'Dashboard'):'Acesso restrito';if(msg!==undefined)$('msg').textContent=msg}
+async function carregar(){
+ const [c,p,v]=await Promise.all([sb.from('massafalida_creditos').select('*').order('ordem'),sb.from('massafalida_painel').select('chave,valor'),sb.from('massafalida_previsoes').select('*').order('ordem')]);
+ if(c.error||p.error||!c.data.length){await sb.auth.signOut();mostrar(false,'Esta conta não tem acesso a este painel.');return false}
+ data=c.data.map(r=>({...r,primeiro:r.primeiro==null?null:Number(r.primeiro),segundo:r.segundo==null?null:Number(r.segundo),segundo_original:r.segundo_original==null?null:Number(r.segundo_original),pct:r.pct_honorarios==null?null:Number(r.pct_honorarios),total_credito:r.total_credito==null?null:Number(r.total_credito)}));
+ prev=(v&&!v.error?v.data:[]).map(x=>({...x,principal:Number(x.principal)}));
+ painel=Object.fromEntries(p.data.map(x=>[x.chave,x.valor]));
+ const h=painel.cabecalho||{};$('titulo').textContent=h.titulo||'';$('subtitulo').textContent=(h.subtitulo||'').replace(/Honorários contratuais( \([^)]*\))? e sucumbenciais/i,'Honorários contratuais ('+pctRotulo()+') e sucumbenciais');$('selo').textContent=h.selo||'';$('rodape').textContent=h.rodape||'';$('notaTabela').textContent=h.nota_tabela||'';
+ const pend=$('pendencias');pend.replaceChildren();montarPendencias().forEach(x=>{const pp=el('p');pp.append(el('strong',null,x.titulo+': '),document.createTextNode(x.texto));pend.append(pp)});
+ mostrar(true);render();return true}
+function renderPrev(){
+ const pn=$('projPanel');pn.hidden=!prev.length;if(!prev.length)return;
+ const calc=p=>{const r1=round(p.principal*.6),r2=round(p.principal*.4),hon=round(p.principal*.25),h1=round(r1*.25),h2=round(r2*.25);return{...p,r1,r2,hon,h1,h2,liq:round(p.principal-hon),l1:round(r1-h1),l2:round(r2-h2)}};
+ const L=prev.map(calc),T=k=>round(L.reduce((s,x)=>s+x[k],0));
+ const tb=$('projRows');tb.replaceChildren();
+ L.forEach(x=>{const tr=el('tr');[[el('strong',null,x.nome)],[brl(x.principal),'money'],[brl(x.r1),'money'],[brl(x.r2),'money'],[brl(x.hon),'money'],[el('strong',null,brl(x.liq)),'money']].forEach(([c,k])=>{const t=el('td',k);if(c instanceof Node)t.append(c);else t.textContent=c;tr.append(t)});tb.append(tr)});
+ const tf=$('projTotal');tf.replaceChildren();const tr=el('tr');[['Total'],[brl(T('principal')),'money'],[brl(T('r1')),'money'],[brl(T('r2')),'money'],[brl(T('hon')),'money'],[brl(T('liq')),'money']].forEach(([c,k])=>tr.append(el('td',k,c)));tf.append(tr);
+ $('honR1').textContent=brl(T('h1'));$('honR2').textContent=brl(T('h2'));$('honTot').textContent=brl(round(T('h1')+T('h2')));
+ const rb=$('projRateiosRows');rb.replaceChildren();
+ L.forEach(x=>{const r=el('tr');[[x.nome],[brl(x.h1),'money'],[brl(x.h2),'money'],[brl(x.l1),'money'],[brl(x.l2),'money']].forEach(([c,k])=>r.append(el('td',k,c)));rb.append(r)})}
+const prim=n=>String(n||'').split(' ')[0];
+const norm=n=>String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function lista(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1]}
+// Textos explicativos montados a partir dos dados do banco (nenhum nome fica no código).
+function montarPendencias(){
+ const base=painel.pendencias||[];
+ const diferem=data.filter(r=>r.tipo==='cliente'&&pctDe(r)!==25);
+ const suc=data.filter(r=>r.tipo==='sucumbencia');
+ const semSuc=[...data.filter(r=>r.tipo==='cliente'&&!suc.some(x=>norm(x.cliente_origem)===norm(r.nome))).map(r=>prim(r.nome)),...prev.map(x=>prim(x.nome))];
+ const manter=base.filter(x=>!/marcos|davison|sucumb|fernanda/i.test(x.titulo+' '+x.texto));
+ const atencao=manter.filter(x=>/aten/i.test(x.titulo)),outros=manter.filter(x=>!/aten/i.test(x.titulo));
+ const out=[];
+ if(prev.length)out.push({titulo:lista(prev.map(x=>prim(x.nome))),texto:'não localizados na lista do segundo rateio. A previsão está no painel separado abaixo e usa exclusivamente os créditos principais reconhecidos nas sentenças/certidões; é projeção nominal, sem correção monetária e sem confirmação de inclusão nas listas ou de pagamento. Não entra nos totais acima.'});
+ out.push(...outros);
+ if(suc.length)out.push({titulo:'Sucumbência',texto:(['','um','dois','três','quatro','cinco'][suc.length]||suc.length)+' créditos lançados exclusivamente em nome de Bruno Martins Beiriz, cada um vinculado ao seu cliente de origem ('+lista(suc.map(r=>r.cliente_origem).filter(Boolean))+'), sem aplicação dos honorários contratuais. '+(semSuc.length?'Não há sucumbência de '+lista(semSuc)+', pois não houve reconhecimento judicial comprovado para inclusão no QGC.':'')});
+ diferem.forEach(r=>out.push({titulo:r.nome,texto:'honorários contratuais de '+pctDe(r)+'% sobre os valores efetivamente recebidos ou projetados, conforme contrato (padrão dos demais: 25%).'}));
+ out.push(...atencao);
+ return out}
+function pctRotulo(){const dif=data.filter(r=>r.tipo==='cliente'&&pctDe(r)!==25);return '25%'+dif.map(r=>'; '+prim(r.nome)+' '+pctDe(r)+'%').join('')}
+function render(){renderPrev();
+ const conf=data.filter(r=>r.tipo!=='pendente'),cli=conf.filter(r=>r.tipo==='cliente'),own=conf.filter(r=>r.tipo==='sucumbencia');
+ const principal=round(cli.reduce((s,r)=>s+r.segundo,0)),contr=round(cli.reduce((s,r)=>s+receivable(r),0)),succ=round(own.reduce((s,r)=>s+r.segundo,0));
+ $('rotHon').textContent='Seus honorários contratuais ('+pctRotulo()+')';
+ $('principal').textContent=brl(principal);$('contratuais').textContent=brl(contr);$('sucumbencia').textContent=brl(succ);$('total').textContent=brl(round(contr+succ));
+ const q=$('search').value.toLocaleLowerCase('pt-BR'),cat=$('category').value,tb=$('rows');tb.replaceChildren();
+ data.filter(r=>(cat==='todos'||cat===r.tipo)&&(`${r.nome} ${r.tipo}`.toLocaleLowerCase('pt-BR').includes(q))).forEach(r=>{
+  const tr=el('tr');const td=(x,c)=>{const t=el('td',c);if(x instanceof Node)t.append(x);else t.textContent=x;tr.append(t);return t};
+  td(el('strong',null,r.nome));td(el('span','pill'+(r.tipo==='pendente'?' pending':''),r.tipo==='cliente'?'Crédito principal':r.tipo==='sucumbencia'?'Sucumbência':'A conferir'));
+  td(brl(r.primeiro),'money');
+  if(r.segundo===null)td('—');else{const i=el('input');i.type='number';i.step='0.01';i.min='0';i.value=r.segundo.toFixed(2);i.setAttribute('aria-label','Valor corrigido de '+r.nome);i.onchange=()=>atualizar(r.id,i.value);td(i)}
+  td(r.tipo==='cliente'?pctDe(r)+'%':r.tipo==='sucumbencia'?'100%':'—');td(el('strong',null,r.tipo==='pendente'?'—':brl(receivable(r))),'money');
+  td(r.pagina?'PDF, p. '+r.pagina+(r.tipo==='sucumbencia'&&r.total_credito!=null?' · crédito total '+brl(r.total_credito):''):'Não identificado no 2º rateio');tb.append(tr)});
+ const max=Math.max(...conf.map(receivable),0),bars=$('bars');bars.replaceChildren();
+ conf.forEach(r=>{const l=el('div','barline');const n=r.nome.split(' ');l.append(el('span',null,r.tipo==='sucumbencia'?'Sucumbência · '+(r.cliente_origem||'').split(' ')[0]+' '+(r.cliente_origem||'').split(' ').slice(-1)[0]:n[0]+' '+n[n.length-1]));const t=el('div','track'),f=el('div','fill');f.style.width=(max?100*receivable(r)/max:0)+'%';t.append(f);l.append(t,el('strong',null,brl(receivable(r))));bars.append(l)})}
+async function atualizar(id,valor){const v=Number(String(valor).replace(',','.'));if(!Number.isFinite(v)||v<0){alert('Informe um valor válido.');render();return}
+ const {error}=await sb.from('massafalida_creditos').update({segundo:round(v),updated_at:new Date().toISOString()}).eq('id',id);
+ if(error){alert('Não foi possível salvar: '+error.message);await carregar();return}
+ data.find(r=>r.id===id).segundo=round(v);render()}
+async function restaurar(){if(!confirm('Restaurar os valores originais da planilha judicial?'))return;
+ for(const r of data){if(r.segundo_original==null||r.segundo===r.segundo_original)continue;
+  const {error}=await sb.from('massafalida_creditos').update({segundo:r.segundo_original,updated_at:new Date().toISOString()}).eq('id',r.id);if(error){alert('Falha ao restaurar: '+error.message);break}}
+ await carregar()}
+function exportar(){const linhas=[['Credor','Natureza','60%','40% corrigidos','Percentual','Seu crédito','Página'],...data.map(r=>[r.nome,r.tipo,r.primeiro??'',r.segundo??'',r.tipo==='cliente'?pctDe(r)+'%':r.tipo==='sucumbencia'?'100%':'',r.tipo==='pendente'?'':receivable(r),r.pagina??''])];
+ const proj=prev.map(p=>{const r1=round(p.principal*.6),r2=round(p.principal*.4);return['PROJEÇÃO NOMINAL — '+p.nome,'previsao',p.principal,r1,r2,round(p.principal*.25),round(p.principal-p.principal*.25)]});
+ const csv='﻿'+[...linhas,[],['Projeção (sem correção, sem confirmação)','Natureza','Crédito principal','1º rateio 60%','2º rateio 40%','Honorários 25%','Saldo líquido'],...proj].map(l=>l.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(';')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='creditos_segundo_rateio.csv';a.click();URL.revokeObjectURL(a.href)}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const b=$('entrar');b.disabled=true;$('msg').textContent='Entrando…';
+ const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('senha').value});$('senha').value='';
+ if(error){$('msg').textContent='E-mail ou senha incorretos.';b.disabled=false;return}
+ const ok=await carregar();b.disabled=false;if(!ok)return});
+$('sair').addEventListener('click',async()=>{await sb.auth.signOut();data=[];painel={};$('rows').replaceChildren();mostrar(false,'')});
+$('search').addEventListener('input',render);$('category').addEventListener('change',render);$('restaurar').addEventListener('click',restaurar);$('exportar').addEventListener('click',exportar);
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}));
+sb.auth.getSession().then(({data:{session}})=>{if(session)void carregar()});
+})();
+</script></body></html>

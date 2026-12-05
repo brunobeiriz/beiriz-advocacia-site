@@ -5,7 +5,7 @@
 #            FTP_PORTA, RAIZ_REMOTA, BASE_SITE, ORIGEM, BACKUP_DIR (opcionais).
 #
 # Só os arquivos que estão em site/ são tocados. As outras pastas do servidor
-# (controladoria/, massafalida/, etc.) NÃO são alteradas.
+# (controladoria/, massafalida/, etc.) NÃO são alteradas (a massafalida/ passou a ser publicada daqui em 05/12/2026).
 set -euo pipefail
 
 FTP_PORTA="${FTP_PORTA:-21}"
